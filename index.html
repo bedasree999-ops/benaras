@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benaras — Photographs by Bedasree</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131310;color:#fffaf1;font:15px Arial,sans-serif}button,a{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0;text-decoration:none}button:hover,a:hover{opacity:.76}svg{vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.4}
+section{height:100vh;height:100svh;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:4vh 5vw 6vh}
+#cover,section:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}section:before{content:"";background:linear-gradient(#100f0c66,transparent 32%,transparent 48%,#0c0b098f 90%,#0c0b0999);z-index:-1}
+header,footer,nav,a,.brand,.row{display:flex;align-items:center;gap:14px}header,footer,.row{justify-content:space-between}.brand{font:26px Georgia,serif;letter-spacing:-1px}a,small{font-size:11px;letter-spacing:2.3px;text-transform:uppercase}h1{font:normal clamp(82px,12vw,210px)/1 Georgia,serif;letter-spacing:-.065em;margin:10px 0 0 -.05em}footer{align-items:flex-end}nav{padding-bottom:10px}.round{width:48px;height:48px;border-radius:50%;border:1px solid #fff9;display:grid;place-items:center}.round:hover{background:#fff2}output{font:14px Georgia;letter-spacing:1px;margin-right:12px}i{display:inline-block;width:54px;height:1px;background:#fff8;vertical-align:middle;margin:0 10px}
+main{padding:64px 5vw;background:#f6f3ec;color:#27251e}h2{font:normal 48px Georgia;letter-spacing:-2px;margin:0}#grid{columns:4;column-gap:16px;margin-top:40px}#grid button{display:block;width:100%;margin-bottom:16px;break-inside:avoid}#grid img{display:block;width:100%;height:auto}
+dialog{border:0;padding:0;background:#10100f;color:white;width:100%;height:100%;max-width:none;max-height:none}body:has(dialog[open]){overflow:hidden}dialog img{width:100%;height:calc(100% - 85px);object-fit:contain}dialog nav{justify-content:center;margin-top:12px}#close{position:absolute;right:18px;top:18px;background:#151515aa;font-size:26px}
+@media(max-width:800px){#grid{columns:2;column-gap:9px}#grid button{margin-bottom:9px}footer{flex-direction:column;align-items:start;gap:32px}section{padding:26px 6vw 28px}h1{font-size:23vw}footer nav{width:100%}output{margin-right:auto}small,a{font-size:10px}.brand{font-size:22px;gap:8px}.round{width:44px;height:44px}h2{font-size:36px}}
+</style></head><body>
+<section>
+<img id="cover" src="photos/17.jpg" alt="A boat surrounded by birds in the mist" fetchpriority="high">
+<header><div class="brand"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><path d="M6 21a14 14 0 0 1 28 0M0 21h40M5 26h30M12 31h16"/></svg>Bedasree</div>
+<a href="#index"><svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M1 1h5v5H1zM11 1h5v5h-5zM1 11h5v5H1zM11 11h5v5h-5z"/></svg>Photo index</a></header>
+<footer><div><small>A photographic essay</small><h1>Benaras</h1></div><nav aria-label="Featured photographs"></nav></footer></section>
+<main id="index"><div class="row"><h2>Photo index</h2><small>64 photos</small></div><div id="grid"></div></main>
+<dialog aria-label="Full photograph"><button id="close" class="round" aria-label="Close">×</button><img id="full" alt=""><nav aria-label="All photographs"></nav></dialog>
+<script>
+const sizes=[[2048, 1603], [2048, 1367], [2048, 1497], [2048, 1390], [2048, 1367], [1455, 2048], [2048, 1367], [2048, 1367], [2048, 1488], [2048, 1367], [2048, 1367], [2048, 1382], [2048, 1367], [1367, 2048], [2048, 1435], [2048, 1367], [2048, 1367], [2048, 1367], [2048, 1383], [2048, 1422], [2048, 1367], [2048, 1367], [2048, 1409], [2048, 1367], [2048, 1367], [1394, 2048], [1442, 2048], [1381, 2048], [1367, 2048], [2048, 1590], [2048, 1487], [1367, 2048], [2048, 1367], [2048, 1367], [2048, 1367], [2048, 1367], [2048, 1367], [2048, 1395], [2048, 1367], [2048, 1367], [2048, 1367], [2048, 1367], [2048, 1367], [1367, 2048], [2048, 1367], [1367, 2048], [1367, 2048], [1367, 2048], [2048, 1367], [2048, 1367], [2048, 1367], [2048, 1475], [2048, 1367], [2048, 1367], [2048, 1367], [2048, 1367], [1367, 2048], [2048, 1342], [2048, 1430], [2048, 1356], [2048, 1456], [2048, 1367], [2048, 1519], [2048, 1419]], featured=[17,4,19,44,60,63], dialog=document.querySelector('dialog'),cover=document.querySelector('#cover'),full=document.querySelector('#full');
+function viewer(nav,list,img){
+ let pos=0;
+ const count=document.createElement('output');nav.append(count);
+ function show(n){
+ pos=(n+list.length)%list.length;
+ img.src='photos/'+list[pos]+'.jpg';
+ img.alt='Benaras, photograph '+(list[pos]+1);
+ count.innerHTML=String(pos+1).padStart(2,'0')+'<i></i>'+String(list.length).padStart(2,'0');
+ }
+ for(const dir of [-1,1]){
+ const b=document.createElement('button');b.className='round';b.ariaLabel=dir<0?'Previous photograph':'Next photograph';
+ b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" style="transform:scaleX('+dir+')"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>';
+ b.onclick=()=>show(pos+dir);nav.append(b)}
+ let x,y;
+ const area=nav.closest('section,dialog');
+ area.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+ area.ontouchend=e=>{let dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>Math.max(55,Math.abs(y-e.changedTouches[0].clientY)))show(pos+Math.sign(dx))};
+ document.addEventListener('keydown',e=>{if(dialog.open!==(img===full))return;if(e.key==='ArrowLeft')show(pos-1);if(e.key==='ArrowRight')show(pos+1)});
+ if(img===cover)show(0);return show
+}
+viewer(document.querySelector('footer nav'),featured,cover);
+const displayPhoto=viewer(dialog.querySelector('nav'),sizes.map((_,i)=>i),full);
+sizes.forEach(([w,h],i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<img loading="lazy" width="'+w+'" height="'+h+'" src="photos/t'+i+'.jpg" alt="Open Benaras photograph '+(i+1)+'">';
+ b.onclick=()=>{displayPhoto(i);dialog.showModal()};document.querySelector('#grid').append(b)
+});
+document.querySelector('#close').onclick=()=>dialog.close();
+</script></body></html>
